@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Catalog – LearnHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container navbar-inner">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+      Learn<span>Hub</span>
+    </a>
+
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" role="list">
+      <li><a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+      <li><a class="nav-link active" href="courses.html"><i class="fa-solid fa-book-open"></i> Courses</a></li>
+      <li><a class="nav-link" href="course-detail.html"><i class="fa-solid fa-compass"></i> My Progress</a></li>
+    </ul>
+
+    <div class="navbar-right">
+      <div class="nav-notif" role="button" aria-label="Notifications" tabindex="0">
+        <i class="fa-regular fa-bell"></i>
+        <span class="badge-dot"></span>
+      </div>
+      <div class="user-pill" role="button" aria-label="User menu" tabindex="0">
+        <div class="avatar avatar-primary" aria-hidden="true">A</div>
+        <div class="user-info">
+          <span class="user-name">Alex Johnson</span>
+          <span class="user-role">Student</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="page-wrapper">
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header animate-in">
+      <h1>Course Catalog</h1>
+      <p>Explore our library of expert-led courses across 6 categories.</p>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="courses-toolbar animate-in animate-in-delay-1" role="search">
+      <div class="input-group" style="flex:1;min-width:240px;">
+        <i class="fa-solid fa-magnifying-glass input-icon" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="course-search"
+          class="form-control"
+          placeholder="Search courses, topics, instructors…"
+          aria-label="Search courses"
+        />
+      </div>
+      <select id="filter-category" class="form-control filter-select" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option value="programming">Programming</option>
+        <option value="design">Design</option>
+        <option value="mathematics">Mathematics</option>
+        <option value="science">Science</option>
+        <option value="business">Business</option>
+        <option value="language">Language</option>
+      </select>
+      <select id="filter-level" class="form-control filter-select" aria-label="Filter by level">
+        <option value="">All Levels</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+      <select class="form-control filter-select" aria-label="Filter by duration">
+        <option value="">Any Duration</option>
+        <option value="short">Under 5h</option>
+        <option value="medium">5–15h</option>
+        <option value="long">15h+</option>
+      </select>
+    </div>
+
+    <!-- Result count -->
+    <p class="courses-count animate-in animate-in-delay-1" id="courses-count">
+      Showing <strong>6</strong> of <strong>6</strong> courses
+    </p>
+
+    <!-- Courses Grid -->
+    <div class="courses-catalog-grid">
+
+      <!-- 1: Intro to Python -->
+      <article class="card catalog-course-card animate-in animate-in-delay-1"
+               data-category="programming" data-level="beginner">
+        <div class="course-thumb green">
+          <i class="fa-brands fa-python" style="font-size:48px;"></i>
+          <span class="category-badge">Programming</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <h4>Intro to Python Programming</h4>
+            <span class="level-pill level-beginner" style="flex-shrink:0;">Beginner</span>
+          </div>
+          <div class="course-instructor">
+            <div class="avatar avatar-accent" style="width:24px;height:24px;font-size:10px;" aria-hidden="true">M</div>
+            <span>Marcus Williams</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+            <div class="stars" aria-label="Rating: 4.8">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+              <span>4.8</span>
+            </div>
+            <div class="enrollment-count">
+              <i class="fa-solid fa-users" aria-hidden="true"></i> 8,412
+            </div>
+          </div>
+          <div class="course-meta">
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 12h 30m</span>
+            <span class="dot"></span>
+            <span><i class="fa-solid fa-film" aria-hidden="true"></i> 42 lessons</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" href="course-detail.html">
+            <i class="fa-solid fa-eye"></i> View Course
+          </a>
+        </div>
+      </article>
+
+      <!-- 2: Web Design -->
+      <article class="card catalog-course-card animate-in animate-in-delay-2"
+               data-category="design" data-level="beginner">
+        <div class="course-thumb purple">
+          <i class="fa-solid fa-pen-ruler" style="font-size:48px;"></i>
+          <span class="category-badge">Design</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <h4>Web Design: UI/UX Principles</h4>
+            <span class="level-pill level-beginner" style="flex-shrink:0;">Beginner</span>
+          </div>
+          <div class="course-instructor">
+            <div class="avatar" style="width:24px;height:24px;font-size:10px;background:linear-gradient(135deg,#6c3483,#9b59b6);color:#fff;" aria-hidden="true">L</div>
+            <span>Lisa Park</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+            <div class="stars" aria-label="Rating: 4.7">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+              <span>4.7</span>
+            </div>
+            <div class="enrollment-count">
+              <i class="fa-solid fa-users" aria-hidden="true"></i> 6,230
+            </div>
+          </div>
+          <div class="course-meta">
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 9h 15m</span>
+            <span class="dot"></span>
+            <span><i class="fa-solid fa-film" aria-hidden="true"></i> 32 lessons</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" href="course-detail.html">
+            <i class="fa-solid fa-eye"></i> View Course
+          </a>
+        </div>
+      </article>
+
+      <!-- 3: Calculus -->
+      <article class="card catalog-course-card animate-in animate-in-delay-3"
+               data-category="mathematics" data-level="intermediate">
+        <div class="course-thumb blue">
+          <i class="fa-solid fa-square-root-variable" style="font-size:48px;"></i>
+          <span class="category-badge">Mathematics</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <h4>Math 101: Calculus Fundamentals</h4>
+            <span class="level-pill level-intermediate" style="flex-shrink:0;">Intermediate</span>
+          </div>
+          <div class="course-instructor">
+            <div class="avatar avatar-primary" style="width:24px;height:24px;font-size:10px;" aria-hidden="true">S</div>
+            <span>Dr. Sarah Chen</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+            <div class="stars" aria-label="Rating: 4.6">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+              <span>4.6</span>
+            </div>
+            <div class="enrollment-count">
+              <i class="fa-solid fa-users" aria-hidden="true"></i> 4,089
+            </div>
+          </div>
+          <div class="course-meta">
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 18h 00m</span>
+            <span class="dot"></span>
+            <span><i class="fa-solid fa-film" aria-hidden="true"></i> 58 lessons</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" href="course-detail.html">
+            <i class="fa-solid fa-eye"></i> View Course
+          </a>
+        </div>
+      </article>
+
+      <!-- 4: Machine Learning -->
+      <article class="card catalog-course-card animate-in animate-in-delay-4"
+               data-category="science" data-level="advanced">
+        <div class="course-thumb teal">
+          <i class="fa-solid fa-brain" style="font-size:48px;"></i>
+          <span class="category-badge">Science</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <h4>Introduction to Machine Learning</h4>
+            <span class="level-pill level-advanced" style="flex-shrink:0;">Advanced</span>
+          </div>
+          <div class="course-instructor">
+            <div class="avatar" style="width:24px;height:24px;font-size:10px;background:linear-gradient(135deg,#0d6b5e,#1abc9c);color:#fff;" aria-hidden="true">J</div>
+            <span>Prof. James Okafor</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+            <div class="stars" aria-label="Rating: 4.9">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <span>4.9</span>
+            </div>
+            <div class="enrollment-count">
+              <i class="fa-solid fa-users" aria-hidden="true"></i> 5,812
+            </div>
+          </div>
+          <div class="course-meta">
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 22h 45m</span>
+            <span class="dot"></span>
+            <span><i class="fa-solid fa-film" aria-hidden="true"></i> 68 lessons</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" href="course-detail.html">
+            <i class="fa-solid fa-eye"></i> View Course
+          </a>
+        </div>
+      </article>
+
+      <!-- 5: Business Strategy -->
+      <article class="card catalog-course-card animate-in animate-in-delay-5"
+               data-category="business" data-level="beginner">
+        <div class="course-thumb orange">
+          <i class="fa-solid fa-briefcase" style="font-size:48px;"></i>
+          <span class="category-badge">Business</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <h4>Business Strategy &amp; Entrepreneurship</h4>
+            <span class="level-pill level-beginner" style="flex-shrink:0;">Beginner</span>
+          </div>
+          <div class="course-instructor">
+            <div class="avatar" style="width:24px;height:24px;font-size:10px;background:linear-gradient(135deg,#7d3300,#e67e22);color:#fff;" aria-hidden="true">R</div>
+            <span>Rachel Torres</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+            <div class="stars" aria-label="Rating: 4.5">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-regular fa-star-half-stroke"></i>
+              <span>4.5</span>
+            </div>
+            <div class="enrollment-count">
+              <i class="fa-solid fa-users" aria-hidden="true"></i> 2,967
+            </div>
+          </div>
+          <div class="course-meta">
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 8h 20m</span>
+            <span class="dot"></span>
+            <span><i class="fa-solid fa-film" aria-hidden="true"></i> 28 lessons</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" href="course-detail.html">
+            <i class="fa-solid fa-eye"></i> View Course
+          </a>
+        </div>
+      </article>
+
+      <!-- 6: Spanish -->
+      <article class="card catalog-course-card animate-in animate-in-delay-5"
+               data-category="language" data-level="beginner">
+        <div class="course-thumb red">
+          <i class="fa-solid fa-language" style="font-size:48px;"></i>
+          <span class="category-badge">Language</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <h4>Spanish for Beginners: A1–A2</h4>
+            <span class="level-pill level-beginner" style="flex-shrink:0;">Beginner</span>
+          </div>
+          <div class="course-instructor">
+            <div class="avatar" style="width:24px;height:24px;font-size:10px;background:linear-gradient(135deg,#6e1010,#e74c3c);color:#fff;" aria-hidden="true">C</div>
+            <span>Carmen Ruiz</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+            <div class="stars" aria-label="Rating: 4.7">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+              <span>4.7</span>
+            </div>
+            <div class="enrollment-count">
+              <i class="fa-solid fa-users" aria-hidden="true"></i> 3,511
+            </div>
+          </div>
+          <div class="course-meta">
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 14h 10m</span>
+            <span class="dot"></span>
+            <span><i class="fa-solid fa-film" aria-hidden="true"></i> 50 lessons</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" href="course-detail.html">
+            <i class="fa-solid fa-eye"></i> View Course
+          </a>
+        </div>
+      </article>
+
+    </div><!-- /.courses-catalog-grid -->
+  </div><!-- /.container -->
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2024 <span>LearnHub</span> · Built for learners everywhere</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intro to Python – LearnHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container navbar-inner">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+      Learn<span>Hub</span>
+    </a>
+
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" role="list">
+      <li><a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+      <li><a class="nav-link active" href="courses.html"><i class="fa-solid fa-book-open"></i> Courses</a></li>
+      <li><a class="nav-link" href="course-detail.html"><i class="fa-solid fa-compass"></i> My Progress</a></li>
+    </ul>
+
+    <div class="navbar-right">
+      <div class="nav-notif" role="button" aria-label="Notifications" tabindex="0">
+        <i class="fa-regular fa-bell"></i>
+        <span class="badge-dot"></span>
+      </div>
+      <div class="user-pill" role="button" aria-label="User menu" tabindex="0">
+        <div class="avatar avatar-primary" aria-hidden="true">A</div>
+        <div class="user-info">
+          <span class="user-name">Alex Johnson</span>
+          <span class="user-role">Student</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== COURSE HERO ========== -->
+<div class="course-hero">
+  <div class="container course-hero-content">
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="courses.html">Courses</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <a href="#">Programming</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <span aria-current="page">Intro to Python</span>
+    </nav>
+
+    <div style="display:flex;gap:12px;margin-bottom:12px;">
+      <span class="badge badge-info"><i class="fa-brands fa-python"></i> Programming</span>
+      <span class="badge badge-success"><i class="fa-solid fa-signal"></i> Beginner</span>
+      <span class="badge badge-warning" style="background:rgba(244,162,97,.2);color:#f4a261;"><i class="fa-solid fa-fire"></i> Bestseller</span>
+    </div>
+
+    <h1>Intro to Python Programming</h1>
+    <p>Master the fundamentals of Python — variables, loops, functions, and OOP — through hands-on projects and real-world examples. No prior experience needed.</p>
+
+    <div class="course-hero-meta">
+      <div class="stars" aria-label="Rated 4.8 out of 5">
+        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star-half-stroke"></i>
+        <span style="color:#fff;font-weight:700;">4.8</span>
+        <span style="color:rgba(255,255,255,.6);font-weight:400;">(2,341 ratings)</span>
+      </div>
+      <span><i class="fa-solid fa-users" aria-hidden="true"></i> 8,412 students</span>
+      <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 12h 30m total</span>
+      <span><i class="fa-solid fa-film" aria-hidden="true"></i> 42 lessons</span>
+      <span><i class="fa-solid fa-calendar-alt" aria-hidden="true"></i> Updated Nov 2024</span>
+    </div>
+
+    <div class="course-hero-actions">
+      <div class="price-tag">Free<sub> / open access</sub></div>
+      <button id="enroll-btn" class="btn btn-accent btn-lg">
+        <i class="fa-solid fa-rocket"></i> Enroll Now — It's Free
+      </button>
+      <a href="lesson.html" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3);">
+        <i class="fa-solid fa-play"></i> Preview Course
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== COURSE BODY ========== -->
+<div class="course-body">
+  <div class="container">
+    <div class="course-layout">
+
+      <!-- Main Content -->
+      <div class="course-main">
+        <!-- Tabs -->
+        <nav class="course-tabs-nav" role="tablist" aria-label="Course sections">
+          <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+          <button class="tab-btn" data-tab="curriculum" role="tab" aria-selected="false">Curriculum</button>
+          <button class="tab-btn" data-tab="instructor" role="tab" aria-selected="false">Instructor</button>
+          <button class="tab-btn" data-tab="reviews" role="tab" aria-selected="false">Reviews</button>
+        </nav>
+
+        <!-- Overview Tab -->
+        <div class="tab-pane active" data-tab-pane="overview" role="tabpanel">
+          <!-- What You'll Learn -->
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header"><h3><i class="fa-solid fa-list-check" style="color:var(--primary);"></i> What You'll Learn</h3></div>
+            <div class="card-body">
+              <div class="learn-grid">
+                <div class="learn-item"><i class="fa-solid fa-check-circle"></i><span>Python syntax, variables, and data types</span></div>
+                <div class="learn-item"><i class="fa-solid fa-check-circle"></i><span>Control flow: conditionals and loops</span></div>
+                <div class="learn-item"><i class="fa-solid fa-check-circle"></i><span>Writing reusable functions and modules</span></div>
+                <div class="learn-item"><i class="fa-solid fa-check-circle"></i><span>Object-oriented programming (OOP)</span></div>
+                <div class="learn-item"><i class="fa-solid fa-check-circle"></i><span>File I/O and exception handling</span></div>
+                <div class="learn-item"><i class="fa-solid fa-check-circle"></i><span>Working with popular libraries (NumPy, Pandas)</span></div>
+                <div class="learn-item"><i class="fa-solid fa-check-circle"></i><span>Build 3 real-world mini-projects</span></div>
+                <div class="learn-item"><i class="fa-solid fa-check-circle"></i><span>Debug and test Python applications</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Requirements -->
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header"><h3><i class="fa-solid fa-clipboard-list" style="color:var(--primary);"></i> Requirements</h3></div>
+            <div class="card-body">
+              <ul class="requirements-list">
+                <li>No prior programming experience required — absolute beginners welcome</li>
+                <li>A computer with internet access (Windows, macOS, or Linux)</li>
+                <li>Curiosity and willingness to practice daily</li>
+                <li>Python 3.x installed (free — instructions provided in Lesson 1)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="card">
+            <div class="card-header"><h3><i class="fa-solid fa-circle-info" style="color:var(--primary);"></i> About This Course</h3></div>
+            <div class="card-body">
+              <p style="line-height:1.8;margin-bottom:12px;">
+                Python is consistently ranked as the world's most popular programming language — and for good reason. From data science and AI to web development and automation, Python powers it all. This course was designed with the complete beginner in mind: we start from scratch and build up your skills step-by-step with clear explanations, engaging exercises, and real projects you can show off.
+              </p>
+              <p style="line-height:1.8;margin-bottom:12px;">
+                By the end of this course, you'll have written over 500 lines of Python, completed 3 mini-projects (a calculator, a word-frequency analyser, and a simple web scraper), and have the confidence to tackle intermediate Python topics independently.
+              </p>
+              <p style="line-height:1.8;">
+                All lessons are self-paced with lifetime access. Downloadable cheat sheets, code files, and a dedicated Q&amp;A discussion board are included at no extra charge.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Curriculum Tab -->
+        <div class="tab-pane" data-tab-pane="curriculum" role="tabpanel">
+          <div style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+            <p style="font-size:14px;"><strong style="color:var(--text);">5 modules</strong> · 42 lessons · 12h 30m total length</p>
+            <a href="#" style="font-size:13px;color:var(--primary);font-weight:600;" onclick="document.querySelectorAll('.module-header').forEach(h=>{h.classList.add('open');h.nextElementSibling.classList.add('show')});return false;">Expand All</a>
+          </div>
+
+          <div class="curriculum-list">
+
+            <!-- Module 1 -->
+            <div class="module-item">
+              <div class="module-header">
+                <h5><i class="fa-solid fa-folder" aria-hidden="true"></i> Module 1: Getting Started with Python</h5>
+                <div class="module-meta">
+                  <span>4 lessons</span>
+                  <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 1h 10m</span>
+                  <i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i>
+                </div>
+              </div>
+              <ul class="lesson-list" role="list">
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">1.1 Welcome &amp; Course Overview</a>
+                  <span class="badge badge-success" style="font-size:10px;">Free Preview</span>
+                  <span class="lesson-dur">4:30</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">1.2 Installing Python &amp; VS Code</a>
+                  <span class="lesson-dur">12:15</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">1.3 Your First Python Script</a>
+                  <span class="lesson-dur">18:40</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-file-lines lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">1.4 Module 1 Quiz</a>
+                  <span class="badge badge-info" style="font-size:10px;">Quiz</span>
+                  <span class="lesson-dur">10 Q</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Module 2 -->
+            <div class="module-item">
+              <div class="module-header">
+                <h5><i class="fa-solid fa-folder" aria-hidden="true"></i> Module 2: Variables, Data Types &amp; Operators</h5>
+                <div class="module-meta">
+                  <span>5 lessons</span>
+                  <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 2h 25m</span>
+                  <i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i>
+                </div>
+              </div>
+              <ul class="lesson-list" role="list">
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">2.1 Variables &amp; Assignment</a>
+                  <span class="lesson-dur">20:00</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">2.2 Strings, Integers &amp; Floats</a>
+                  <span class="lesson-dur">25:30</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">2.3 Lists, Tuples &amp; Dictionaries</a>
+                  <span class="lesson-dur">32:45</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">2.4 Arithmetic &amp; Comparison Operators</a>
+                  <span class="lesson-dur">18:20</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-code lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">2.5 Practice: Build a Simple Calculator</a>
+                  <span class="badge badge-accent" style="font-size:10px;">Project</span>
+                  <span class="lesson-dur">45m</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Module 3 -->
+            <div class="module-item">
+              <div class="module-header">
+                <h5><i class="fa-solid fa-folder" aria-hidden="true"></i> Module 3: Control Flow</h5>
+                <div class="module-meta">
+                  <span>4 lessons</span>
+                  <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 2h 10m</span>
+                  <i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i>
+                </div>
+              </div>
+              <ul class="lesson-list" role="list">
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">3.1 if / elif / else Statements</a>
+                  <span class="lesson-dur">22:10</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">3.2 for Loops &amp; range()</a>
+                  <span class="lesson-dur">28:00</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">3.3 while Loops &amp; break/continue</a>
+                  <span class="lesson-dur">20:50</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">3.4 List Comprehensions</a>
+                  <span class="lesson-dur">18:30</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Module 4 -->
+            <div class="module-item">
+              <div class="module-header">
+                <h5><i class="fa-solid fa-folder" aria-hidden="true"></i> Module 4: Functions &amp; Modules</h5>
+                <div class="module-meta">
+                  <span>5 lessons</span>
+                  <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 3h 00m</span>
+                  <i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i>
+                </div>
+              </div>
+              <ul class="lesson-list" role="list">
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">4.1 Defining &amp; Calling Functions</a>
+                  <span class="lesson-dur">24:00</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">4.2 Parameters, Arguments &amp; Return Values</a>
+                  <span class="lesson-dur">30:15</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">4.3 Lambda Functions &amp; Closures</a>
+                  <span class="lesson-dur">22:40</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">4.4 Importing &amp; Creating Modules</a>
+                  <span class="lesson-dur">26:00</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-code lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">4.5 Project: Word Frequency Analyser</a>
+                  <span class="badge badge-accent" style="font-size:10px;">Project</span>
+                  <span class="lesson-dur">1h</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Module 5 -->
+            <div class="module-item">
+              <div class="module-header">
+                <h5><i class="fa-solid fa-folder" aria-hidden="true"></i> Module 5: OOP &amp; Final Project</h5>
+                <div class="module-meta">
+                  <span>4 lessons</span>
+                  <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 3h 45m</span>
+                  <i class="fa-solid fa-chevron-down chevron" aria-hidden="true"></i>
+                </div>
+              </div>
+              <ul class="lesson-list" role="list">
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">5.1 Classes &amp; Objects</a>
+                  <span class="lesson-dur">36:00</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">5.2 Inheritance &amp; Polymorphism</a>
+                  <span class="lesson-dur">40:10</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-play-circle lesson-icon" aria-hidden="true"></i>
+                  <a href="lesson.html">5.3 Exception Handling &amp; File I/O</a>
+                  <span class="lesson-dur">28:45</span>
+                </li>
+                <li class="lesson-list-item">
+                  <i class="fa-solid fa-trophy lesson-icon" aria-hidden="true" style="color:var(--warning);"></i>
+                  <a href="lesson.html">5.4 Final Project: Web Scraper</a>
+                  <span class="badge badge-warning" style="font-size:10px;">Capstone</span>
+                  <span class="lesson-dur">2h</span>
+                </li>
+              </ul>
+            </div>
+
+          </div><!-- /.curriculum-list -->
+        </div>
+
+        <!-- Instructor Tab -->
+        <div class="tab-pane" data-tab-pane="instructor" role="tabpanel">
+          <div class="instructor-profile">
+            <div class="avatar avatar-accent avatar-xl" aria-hidden="true">M</div>
+            <div>
+              <h3>Marcus Williams</h3>
+              <p style="color:var(--primary);font-weight:600;font-size:14px;">Senior Software Engineer &amp; Educator</p>
+              <div class="instructor-stats">
+                <div class="instructor-stat">
+                  <div class="stars" aria-label="4.8 rating"><i class="fa-solid fa-star"></i> <strong>4.8</strong></div>
+                  <span>Instructor Rating</span>
+                </div>
+                <div class="instructor-stat">
+                  <strong>24,100</strong>
+                  <span>Students</span>
+                </div>
+                <div class="instructor-stat">
+                  <strong>6</strong>
+                  <span>Courses</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="instructor-bio">
+            Marcus Williams is a Senior Software Engineer with 10+ years of industry experience at companies including Google and Stripe. He holds a BSc in Computer Science from MIT and has been teaching programming online since 2016. His teaching philosophy is simple: real projects, clear explanations, and no fluff. Over 24,000 students across 6 courses have learned to code with Marcus.
+          </p>
+          <p class="instructor-bio" style="margin-top:10px;">
+            Outside of coding, Marcus contributes to open-source Python libraries and co-hosts the "Code &amp; Coffee" podcast with 50,000+ monthly listeners.
+          </p>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div class="tab-pane" data-tab-pane="reviews" role="tabpanel">
+          <div style="display:flex;gap:24px;align-items:center;padding:20px;background:var(--bg);border-radius:var(--radius);margin-bottom:20px;flex-wrap:wrap;">
+            <div style="text-align:center;">
+              <div style="font-size:4rem;font-weight:800;color:var(--primary);line-height:1;">4.8</div>
+              <div class="stars" style="justify-content:center;margin:4px 0;" aria-label="4.8 out of 5">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);">Course Rating</div>
+            </div>
+            <div style="flex:1;min-width:200px;">
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                  <div style="flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;"><div style="height:100%;width:78%;background:var(--warning);border-radius:99px;"></div></div>
+                  <div class="stars" style="font-size:11px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                  <span style="color:var(--text-muted);">78%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                  <div style="flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;"><div style="height:100%;width:15%;background:var(--warning);border-radius:99px;"></div></div>
+                  <div class="stars" style="font-size:11px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                  <span style="color:var(--text-muted);">15%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                  <div style="flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;"><div style="height:100%;width:5%;background:var(--warning);border-radius:99px;"></div></div>
+                  <div class="stars" style="font-size:11px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i></div>
+                  <span style="color:var(--text-muted);">5%</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:13px;">
+                  <div style="flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;"><div style="height:100%;width:2%;background:var(--warning);border-radius:99px;"></div></div>
+                  <div class="stars" style="font-size:11px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i></div>
+                  <span style="color:var(--text-muted);">2%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-item">
+            <div class="review-header">
+              <div class="reviewer">
+                <div class="avatar avatar-primary" aria-hidden="true">J</div>
+                <div><strong>Jessica M.</strong> <span class="text-sm text-muted">· 2 weeks ago</span></div>
+              </div>
+              <div class="stars" aria-label="5 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="review-body">Best Python course I've found online. Marcus explains everything so clearly, and the projects make it stick. I finished the calculator project and felt genuinely proud. Highly recommend to any beginner!</p>
+          </div>
+
+          <div class="review-item">
+            <div class="review-header">
+              <div class="reviewer">
+                <div class="avatar" style="background:linear-gradient(135deg,#0d6b5e,#1abc9c);color:#fff;" aria-hidden="true">T</div>
+                <div><strong>Thomas K.</strong> <span class="text-sm text-muted">· 1 month ago</span></div>
+              </div>
+              <div class="stars" aria-label="4 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+            </div>
+            <p class="review-body">Really solid content. I've tried a few other Python courses and this one has the right pace. Could use a bit more challenge in the early modules, but the later projects more than make up for it.</p>
+          </div>
+
+          <div class="review-item">
+            <div class="review-header">
+              <div class="reviewer">
+                <div class="avatar avatar-accent" aria-hidden="true">P</div>
+                <div><strong>Priya S.</strong> <span class="text-sm text-muted">· 3 months ago</span></div>
+              </div>
+              <div class="stars" aria-label="5 out of 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="review-body">I came in with zero coding knowledge and finished this course feeling confident enough to apply for junior developer roles. The OOP module was a game-changer for me. Thank you Marcus!</p>
+          </div>
+
+        </div>
+      </div><!-- /.course-main -->
+
+      <!-- Sidebar -->
+      <aside class="course-sidebar" aria-label="Course enrollment">
+        <div class="card">
+          <div class="course-thumb green thumb" style="height:180px;">
+            <i class="fa-brands fa-python" style="font-size:56px;"></i>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <span class="price-tag" style="color:var(--primary);font-size:1.6rem;">Free</span>
+              <span class="badge badge-success"><i class="fa-solid fa-infinity"></i> Lifetime access</span>
+            </div>
+            <button id="enroll-btn" class="btn btn-accent btn-lg" style="width:100%;justify-content:center;">
+              <i class="fa-solid fa-rocket"></i> Enroll Now
+            </button>
+            <a href="lesson.html" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:8px;">
+              <i class="fa-solid fa-play"></i> Preview Lesson
+            </a>
+            <div class="course-includes">
+              <div class="include-item"><i class="fa-solid fa-film" aria-hidden="true"></i><span>42 video lessons</span></div>
+              <div class="include-item"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>12h 30m of content</span></div>
+              <div class="include-item"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Downloadable resources</span></div>
+              <div class="include-item"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Mobile &amp; desktop access</span></div>
+              <div class="include-item"><i class="fa-solid fa-certificate" aria-hidden="true"></i><span>Certificate of completion</span></div>
+              <div class="include-item"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Community Q&amp;A access</span></div>
+            </div>
+          </div>
+          <div class="card-footer" style="text-align:center;">
+            <p style="font-size:12px;color:var(--text-muted);">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              30-Day Money-Back Guarantee
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </div><!-- /.course-layout -->
+  </div><!-- /.container -->
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2024 <span>LearnHub</span> · Built for learners everywhere</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

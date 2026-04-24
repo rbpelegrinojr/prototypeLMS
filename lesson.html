@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson: Your First Python Script – LearnHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--bg); }
+    .lesson-page { min-height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column; }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container navbar-inner">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+      Learn<span>Hub</span>
+    </a>
+
+    <!-- Mobile sidebar toggle -->
+    <button id="sidebar-toggle" class="btn btn-ghost btn-sm" style="display:none;" aria-label="Toggle course sidebar">
+      <i class="fa-solid fa-list"></i> Lessons
+    </button>
+
+    <ul class="nav-links" role="list">
+      <li><a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+      <li><a class="nav-link active" href="courses.html"><i class="fa-solid fa-book-open"></i> Courses</a></li>
+      <li><a class="nav-link" href="course-detail.html"><i class="fa-solid fa-compass"></i> My Progress</a></li>
+    </ul>
+
+    <div class="navbar-right">
+      <div class="nav-notif" role="button" aria-label="Notifications" tabindex="0">
+        <i class="fa-regular fa-bell"></i>
+      </div>
+      <div class="user-pill" role="button" aria-label="User menu" tabindex="0">
+        <div class="avatar avatar-primary" aria-hidden="true">A</div>
+        <div class="user-info">
+          <span class="user-name">Alex Johnson</span>
+          <span class="user-role">Student</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Top progress bar -->
+<div class="lesson-progress-bar" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress: 45%">
+  <div class="fill" style="width: 45%;"></div>
+</div>
+
+<!-- ========== LESSON LAYOUT ========== -->
+<div class="lesson-page">
+  <div class="lesson-layout">
+
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <aside class="lesson-sidebar" aria-label="Course curriculum">
+      <div class="sidebar-header">
+        <h4>Intro to Python Programming</h4>
+        <div class="sidebar-course-prog">
+          <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+          <span><span class="prog-pct">45%</span> complete · 19 / 42 lessons</span>
+        </div>
+        <div class="sidebar-progress">
+          <div class="progress-bar" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" data-progress="45"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 1 -->
+      <div class="sidebar-chapter">
+        <div class="chapter-title" role="button" aria-expanded="true" tabindex="0">
+          <span><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Module 1: Getting Started</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="chapter-lessons">
+          <a class="sidebar-lesson completed" href="lesson.html">
+            <span class="check" aria-label="Completed"><i class="fa-solid fa-check"></i></span>
+            1.1 Welcome &amp; Course Overview
+          </a>
+          <a class="sidebar-lesson completed" href="lesson.html">
+            <span class="check" aria-label="Completed"><i class="fa-solid fa-check"></i></span>
+            1.2 Installing Python &amp; VS Code
+          </a>
+          <a class="sidebar-lesson active" href="lesson.html" aria-current="page">
+            <span class="check" aria-label="In progress"></span>
+            1.3 Your First Python Script
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            1.4 Module 1 Quiz
+          </a>
+        </div>
+      </div>
+
+      <!-- Chapter 2 -->
+      <div class="sidebar-chapter">
+        <div class="chapter-title" role="button" aria-expanded="true" tabindex="0">
+          <span><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Module 2: Variables &amp; Data Types</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="chapter-lessons">
+          <a class="sidebar-lesson completed" href="lesson.html">
+            <span class="check" aria-label="Completed"><i class="fa-solid fa-check"></i></span>
+            2.1 Variables &amp; Assignment
+          </a>
+          <a class="sidebar-lesson completed" href="lesson.html">
+            <span class="check" aria-label="Completed"><i class="fa-solid fa-check"></i></span>
+            2.2 Strings, Integers &amp; Floats
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            2.3 Lists, Tuples &amp; Dictionaries
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            2.4 Operators
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            2.5 Build a Simple Calculator
+          </a>
+        </div>
+      </div>
+
+      <!-- Chapter 3 -->
+      <div class="sidebar-chapter">
+        <div class="chapter-title" role="button" aria-expanded="false" tabindex="0">
+          <span><i class="fa-solid fa-folder" aria-hidden="true"></i> Module 3: Control Flow</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="chapter-lessons" style="display:none;">
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            3.1 if / elif / else Statements
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            3.2 for Loops &amp; range()
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            3.3 while Loops
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            3.4 List Comprehensions
+          </a>
+        </div>
+      </div>
+
+      <!-- Chapter 4 -->
+      <div class="sidebar-chapter">
+        <div class="chapter-title" role="button" aria-expanded="false" tabindex="0">
+          <span><i class="fa-solid fa-folder" aria-hidden="true"></i> Module 4: Functions &amp; Modules</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="chapter-lessons" style="display:none;">
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            4.1 Defining &amp; Calling Functions
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            4.2 Parameters &amp; Return Values
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            4.3 Lambda &amp; Closures
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            4.4 Importing Modules
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            4.5 Project: Word Frequency Analyser
+          </a>
+        </div>
+      </div>
+
+      <!-- Chapter 5 -->
+      <div class="sidebar-chapter">
+        <div class="chapter-title" role="button" aria-expanded="false" tabindex="0">
+          <span><i class="fa-solid fa-folder" aria-hidden="true"></i> Module 5: OOP &amp; Final Project</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="chapter-lessons" style="display:none;">
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            5.1 Classes &amp; Objects
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            5.2 Inheritance &amp; Polymorphism
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            5.3 Exception Handling
+          </a>
+          <a class="sidebar-lesson" href="lesson.html">
+            <span class="check" aria-label="Not started"></span>
+            5.4 Final Project: Web Scraper
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN LESSON CONTENT ===== -->
+    <main class="lesson-main" id="lesson-content">
+
+      <!-- Lesson header info -->
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted);margin-bottom:4px;">
+            <a href="course-detail.html" style="color:var(--primary);font-weight:600;">Intro to Python</a>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px;" aria-hidden="true"></i>
+            <span>Module 1</span>
+            <i class="fa-solid fa-chevron-right" style="font-size:10px;" aria-hidden="true"></i>
+            <span>Lesson 3 of 42</span>
+          </div>
+          <h2 style="font-size:1.3rem;">1.3 — Your First Python Script</h2>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+          <button class="btn btn-ghost btn-sm"><i class="fa-solid fa-share-nodes"></i> Share</button>
+        </div>
+      </div>
+
+      <!-- Video Player -->
+      <div class="video-player" role="button" aria-label="Play lesson video" tabindex="0">
+        <div class="play-btn" aria-hidden="true"><i class="fa-solid fa-play"></i></div>
+        <div class="video-title" aria-hidden="true">
+          <i class="fa-brands fa-youtube"></i>
+          Your First Python Script — Writing and running "Hello, World!"
+          <span class="duration-chip">18:40</span>
+        </div>
+      </div>
+
+      <!-- Lesson Content -->
+      <div class="lesson-content-area">
+        <h3>Lesson Overview</h3>
+        <p>
+          In this lesson you'll write and run your very first Python program. We'll open a code editor (VS Code), create a new <code style="background:rgba(30,58,95,.08);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);">.py</code> file, and execute the classic <em>"Hello, World!"</em> program from the terminal. By the end you'll understand the Python execution model and feel comfortable navigating your development environment.
+        </p>
+        <p>
+          Python scripts are plain text files containing Python statements. When you run a script, the Python <strong>interpreter</strong> reads the file line by line, executing each statement in order. This is fundamentally different from compiled languages like C or Java — there's no separate compilation step, making Python exceptionally beginner-friendly for rapid experimentation.
+        </p>
+
+        <!-- Code block -->
+        <div style="background:#0a1628;border-radius:var(--radius-sm);padding:20px 24px;margin:16px 0;position:relative;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span style="color:#8be;font-size:12px;font-weight:600;">python</span>
+            <button style="background:none;border:none;color:rgba(255,255,255,.4);font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;" onclick="navigator.clipboard.writeText('# My first Python script\nprint(\"Hello, World!\")\nprint(\"My name is Alex\")\n\nname = input(\"What is your name? \")\nprint(f\"Nice to meet you, {name}!\")'); this.innerHTML='<i class=\\'fa-solid fa-check\\'></i> Copied'">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <pre style="margin:0;font-family:'Fira Code',monospace;font-size:14px;line-height:1.7;color:#e2e8f0;overflow-x:auto;"><span style="color:#6b7c96;"># My first Python script</span>
+<span style="color:#79b8ff;">print</span>(<span style="color:#9ecbff;">"Hello, World!"</span>)
+<span style="color:#79b8ff;">print</span>(<span style="color:#9ecbff;">"My name is Alex"</span>)
+
+name = <span style="color:#79b8ff;">input</span>(<span style="color:#9ecbff;">"What is your name? "</span>)
+<span style="color:#79b8ff;">print</span>(<span style="color:#f0e68c;">f</span><span style="color:#9ecbff;">"Nice to meet you, </span><span style="color:#f0e68c;">{name}</span><span style="color:#9ecbff;">!"</span>)</pre>
+        </div>
+
+        <p>
+          The <code style="background:rgba(30,58,95,.08);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);">print()</code> function outputs text to the terminal. The <code style="background:rgba(30,58,95,.08);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);">input()</code> function pauses execution, displays a prompt, and waits for the user to type something and press Enter. The result is returned as a string and assigned to the variable <code style="background:rgba(30,58,95,.08);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);">name</code>. F-strings (like <code style="background:rgba(30,58,95,.08);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--primary);">f"…{name}…"</code>) let you embed variable values directly inside string literals — we'll cover them in depth in Module 2.
+        </p>
+
+        <!-- Key points -->
+        <div style="background:rgba(30,58,95,.06);border-left:3px solid var(--primary);border-radius:var(--radius-sm);padding:16px 18px;margin:16px 0;">
+          <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px;"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Key Takeaways</div>
+          <ul style="display:flex;flex-direction:column;gap:6px;padding-left:4px;">
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:var(--success);margin-top:2px;flex-shrink:0;" aria-hidden="true"></i> Python scripts are plain <code>.py</code> text files</li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:var(--success);margin-top:2px;flex-shrink:0;" aria-hidden="true"></i> Run with <code>python filename.py</code> from the terminal</li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:var(--success);margin-top:2px;flex-shrink:0;" aria-hidden="true"></i> <code>print()</code> outputs text; <code>input()</code> reads user input</li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--text-muted);"><i class="fa-solid fa-check" style="color:var(--success);margin-top:2px;flex-shrink:0;" aria-hidden="true"></i> Python is interpreted — no compilation needed</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tabs: Notes / Discussion / Resources -->
+      <nav class="lesson-tabs-nav" role="tablist" aria-label="Lesson tools">
+        <button class="tab-btn active" data-tab="notes" role="tab" aria-selected="true"><i class="fa-regular fa-note-sticky" aria-hidden="true"></i> Notes</button>
+        <button class="tab-btn" data-tab="discussion" role="tab" aria-selected="false"><i class="fa-regular fa-comments" aria-hidden="true"></i> Discussion <span class="badge badge-primary" style="font-size:11px;">12</span></button>
+        <button class="tab-btn" data-tab="resources" role="tab" aria-selected="false"><i class="fa-solid fa-paperclip" aria-hidden="true"></i> Resources</button>
+      </nav>
+
+      <!-- Notes Pane -->
+      <div class="lesson-tab-pane active" data-tab-pane="notes">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Jot down your notes for this lesson. They're saved in your browser.</p>
+        <textarea
+          id="lesson-notes"
+          class="form-control notes-area"
+          placeholder="Start typing your notes here…"
+          aria-label="Lesson notes"
+        ></textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+          <button class="btn btn-primary btn-sm" onclick="localStorage.setItem('lesson-1-3-notes', document.getElementById('lesson-notes').value); this.innerHTML='<i class=\'fa-solid fa-check\'></i> Saved!'">
+            <i class="fa-solid fa-floppy-disk"></i> Save Notes
+          </button>
+        </div>
+      </div>
+
+      <!-- Discussion Pane -->
+      <div class="lesson-tab-pane" data-tab-pane="discussion">
+        <div style="margin-bottom:20px;">
+          <textarea class="form-control" rows="3" placeholder="Ask a question or share your thoughts…" aria-label="Discussion input" style="margin-bottom:8px;"></textarea>
+          <button class="btn btn-primary btn-sm"><i class="fa-solid fa-paper-plane"></i> Post Comment</button>
+        </div>
+
+        <div class="discussion-item">
+          <div class="avatar avatar-accent" style="flex-shrink:0;" aria-hidden="true">S</div>
+          <div class="discussion-body">
+            <strong>Sofia R.</strong>
+            <p>Do we need to save the file before running it? I got a NameError the first time and was confused until I realised I hadn't saved.</p>
+            <div class="meta">
+              <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 3 hours ago</span>
+              <span><i class="fa-regular fa-thumbs-up" aria-hidden="true"></i> 8 likes</span>
+              <a href="#" style="color:var(--primary);font-size:12px;">Reply</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="discussion-item" style="padding-left:24px;border-left:2px solid var(--border);">
+          <div class="avatar avatar-primary" style="flex-shrink:0;width:30px;height:30px;font-size:12px;" aria-hidden="true">M</div>
+          <div class="discussion-body">
+            <strong>Marcus Williams</strong> <span class="badge badge-primary" style="font-size:10px;">Instructor</span>
+            <p>Great catch, Sofia! Yes — always Ctrl+S (or Cmd+S on Mac) before running. You can also enable "Auto Save" in VS Code under File → Auto Save.</p>
+            <div class="meta">
+              <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 2 hours ago</span>
+              <span><i class="fa-regular fa-thumbs-up" aria-hidden="true"></i> 14 likes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="discussion-item">
+          <div class="avatar" style="background:linear-gradient(135deg,#0d6b5e,#1abc9c);color:#fff;flex-shrink:0;" aria-hidden="true">D</div>
+          <div class="discussion-body">
+            <strong>Daniel W.</strong>
+            <p>I'm on Windows and got a "python is not recognized" error when running the script. Turns out I need to add Python to PATH during installation. Adding this tip for anyone else who runs into it!</p>
+            <div class="meta">
+              <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 1 day ago</span>
+              <span><i class="fa-regular fa-thumbs-up" aria-hidden="true"></i> 22 likes</span>
+              <a href="#" style="color:var(--primary);font-size:12px;">Reply</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resources Pane -->
+      <div class="lesson-tab-pane" data-tab-pane="resources">
+        <div class="resources-list">
+          <div class="resource-item">
+            <div class="resource-icon pdf" aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;color:var(--text);">Lesson 1.3 Cheat Sheet</div>
+              <div style="font-size:12px;color:var(--text-muted);">PDF · 245 KB</div>
+            </div>
+            <button class="btn btn-ghost btn-sm"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</button>
+          </div>
+          <div class="resource-item">
+            <div class="resource-icon code" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;color:var(--text);">hello_world.py — Starter Code</div>
+              <div style="font-size:12px;color:var(--text-muted);">.py file · 1.2 KB</div>
+            </div>
+            <button class="btn btn-ghost btn-sm"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</button>
+          </div>
+          <div class="resource-item">
+            <div class="resource-icon link" aria-hidden="true"><i class="fa-solid fa-link"></i></div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;color:var(--text);">Official Python 3 Documentation</div>
+              <div style="font-size:12px;color:var(--text-muted);">docs.python.org</div>
+            </div>
+            <a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm"><i class="fa-solid fa-external-link" aria-hidden="true"></i> Open</a>
+          </div>
+          <div class="resource-item">
+            <div class="resource-icon link" aria-hidden="true"><i class="fa-brands fa-github"></i></div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;color:var(--text);">Course GitHub Repository</div>
+              <div style="font-size:12px;color:var(--text-muted);">All lesson code files</div>
+            </div>
+            <a href="#" class="btn btn-ghost btn-sm"><i class="fa-solid fa-external-link" aria-hidden="true"></i> Open</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="lesson-nav">
+        <a href="lesson.html" class="btn btn-ghost">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous: Installing Python
+        </a>
+        <button id="mark-complete-btn" class="btn btn-accent">
+          <i class="fa-solid fa-check" aria-hidden="true"></i> Mark Complete &amp; Next
+        </button>
+      </div>
+
+    </main><!-- /.lesson-main -->
+  </div><!-- /.lesson-layout -->
+</div><!-- /.lesson-page -->
+
+<footer class="site-footer">
+  <p>&copy; 2024 <span>LearnHub</span> · Built for learners everywhere</p>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Show sidebar toggle on mobile
+  function checkSidebarToggle() {
+    const btn = document.getElementById('sidebar-toggle');
+    if (btn) btn.style.display = window.innerWidth < 768 ? 'flex' : 'none';
+  }
+  checkSidebarToggle();
+  window.addEventListener('resize', checkSidebarToggle);
+
+  // Load saved notes
+  const saved = localStorage.getItem('lesson-1-3-notes');
+  if (saved) { const el = document.getElementById('lesson-notes'); if (el) el.value = saved; }
+</script>
+</body>
+</html>
