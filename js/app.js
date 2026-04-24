@@ -297,14 +297,20 @@
      13. ENROLL BUTTON FEEDBACK
      ============================================================ */
   function initEnrollButton() {
-    const btn = $('#enroll-btn');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> Enrolled!';
-      btn.classList.add('btn-success');
-      btn.classList.remove('btn-accent');
-      btn.disabled = true;
-      setTimeout(() => { window.location.href = 'lesson.html'; }, 700);
+    ['enroll-btn', 'enroll-btn-sidebar'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Enrolled!';
+        btn.classList.add('btn-success');
+        btn.classList.remove('btn-accent');
+        btn.disabled = true;
+        // Mirror state on the other button if present
+        const otherId = id === 'enroll-btn' ? 'enroll-btn-sidebar' : 'enroll-btn';
+        const other = document.getElementById(otherId);
+        if (other) { other.innerHTML = '<i class="fa-solid fa-check"></i> Enrolled!'; other.classList.add('btn-success'); other.classList.remove('btn-accent'); other.disabled = true; }
+        setTimeout(() => { window.location.href = 'lesson.html'; }, 700);
+      });
     });
   }
 
@@ -312,33 +318,34 @@
      14. CREATE COURSE MODAL STUB
      ============================================================ */
   function initCreateCourse() {
-    const btn = $('#create-course-btn');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const existing = $('#create-modal');
-      if (existing) { existing.remove(); return; }
-      const modal = document.createElement('div');
-      modal.id = 'create-modal';
-      modal.style.cssText = 'position:fixed;inset:0;background:rgba(10,22,45,.6);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);';
-      modal.innerHTML = `
-        <div style="background:#fff;border-radius:16px;padding:36px;width:100%;max-width:480px;box-shadow:0 24px 64px rgba(0,0,0,.3);position:relative;">
-          <button onclick="this.closest('#create-modal').remove()" style="position:absolute;top:14px;right:14px;border:none;background:none;font-size:20px;cursor:pointer;color:#6b7c96;">✕</button>
-          <h3 style="margin-bottom:8px;color:#1e3a5f;">Create New Course</h3>
-          <p style="color:#6b7c96;font-size:14px;margin-bottom:24px;">Fill in the details to start building your course.</p>
-          <div style="display:flex;flex-direction:column;gap:16px;">
-            <div class="form-group"><label class="form-label">Course Title</label><input class="form-control" placeholder="e.g. Advanced JavaScript Patterns" /></div>
-            <div class="form-group"><label class="form-label">Category</label>
-              <select class="form-control"><option>Programming</option><option>Design</option><option>Mathematics</option><option>Science</option><option>Business</option></select>
+    $$('#create-course-btn, #create-course-btn-2').forEach(btn => {
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const existing = $('#create-modal');
+        if (existing) { existing.remove(); return; }
+        const modal = document.createElement('div');
+        modal.id = 'create-modal';
+        modal.style.cssText = 'position:fixed;inset:0;background:rgba(10,22,45,.6);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);';
+        modal.innerHTML = `
+          <div style="background:#fff;border-radius:16px;padding:36px;width:100%;max-width:480px;box-shadow:0 24px 64px rgba(0,0,0,.3);position:relative;">
+            <button onclick="this.closest('#create-modal').remove()" style="position:absolute;top:14px;right:14px;border:none;background:none;font-size:20px;cursor:pointer;color:#6b7c96;">&#x2715;</button>
+            <h3 style="margin-bottom:8px;color:#1e3a5f;">Create New Course</h3>
+            <p style="color:#6b7c96;font-size:14px;margin-bottom:24px;">Fill in the details to start building your course.</p>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="form-group"><label class="form-label">Course Title</label><input class="form-control" placeholder="e.g. Advanced JavaScript Patterns" /></div>
+              <div class="form-group"><label class="form-label">Category</label>
+                <select class="form-control"><option>Programming</option><option>Design</option><option>Mathematics</option><option>Science</option><option>Business</option></select>
+              </div>
+              <div class="form-group"><label class="form-label">Short Description</label><textarea class="form-control" rows="3" placeholder="Brief course description..."></textarea></div>
+              <div style="display:flex;gap:12px;margin-top:8px;">
+                <button onclick="this.closest('#create-modal').remove()" class="btn btn-ghost" style="flex:1;">Cancel</button>
+                <button onclick="this.closest('#create-modal').remove()" class="btn btn-primary" style="flex:1;">Create Course</button>
+              </div>
             </div>
-            <div class="form-group"><label class="form-label">Short Description</label><textarea class="form-control" rows="3" placeholder="Brief course description..."></textarea></div>
-            <div style="display:flex;gap:12px;margin-top:8px;">
-              <button onclick="this.closest('#create-modal').remove()" class="btn btn-ghost" style="flex:1;">Cancel</button>
-              <button onclick="this.closest('#create-modal').remove()" class="btn btn-primary" style="flex:1;"><i class='fa-solid fa-plus'></i> Create Course</button>
-            </div>
-          </div>
-        </div>`;
-      document.body.appendChild(modal);
-      modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+          </div>`;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+      });
     });
   }
 
