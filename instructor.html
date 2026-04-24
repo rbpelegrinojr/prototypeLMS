@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instructor Dashboard – LearnHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container navbar-inner">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+      Learn<span>Hub</span>
+    </a>
+
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" role="list">
+      <li><a class="nav-link active" href="instructor.html"><i class="fa-solid fa-chalkboard-teacher"></i> My Courses</a></li>
+      <li><a class="nav-link" href="courses.html"><i class="fa-solid fa-book-open"></i> Catalog</a></li>
+      <li><a class="nav-link" href="dashboard.html"><i class="fa-solid fa-users"></i> Students</a></li>
+    </ul>
+
+    <div class="navbar-right">
+      <div class="nav-notif" role="button" aria-label="Notifications" tabindex="0">
+        <i class="fa-regular fa-bell"></i>
+        <span class="badge-dot"></span>
+      </div>
+      <div class="user-pill" role="button" aria-label="User menu" tabindex="0">
+        <div class="avatar avatar-accent" aria-hidden="true">M</div>
+        <div class="user-info">
+          <span class="user-name">Marcus Williams</span>
+          <span class="user-role">Instructor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="page-wrapper">
+  <div class="container">
+
+    <!-- Page Header -->
+    <div class="page-header animate-in" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <h1><i class="fa-solid fa-chalkboard-teacher" style="color:var(--accent);font-size:1.3rem;" aria-hidden="true"></i> Instructor Dashboard</h1>
+        <p>Manage your courses, track student progress, and grow your audience.</p>
+      </div>
+      <button id="create-course-btn" class="btn btn-accent btn-lg">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> Create New Course
+      </button>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="instructor-stats-row">
+      <div class="stat-card animate-in animate-in-delay-1">
+        <div class="stat-icon blue" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" data-counter="3">0</div>
+          <div class="stat-label">Courses Published</div>
+        </div>
+      </div>
+      <div class="stat-card animate-in animate-in-delay-2">
+        <div class="stat-icon orange" aria-hidden="true"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" data-counter="248">0</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+      </div>
+      <div class="stat-card animate-in animate-in-delay-3">
+        <div class="stat-icon green" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" data-counter="4.7" data-suffix="">0</div>
+          <div class="stat-label">Avg. Rating</div>
+        </div>
+      </div>
+      <div class="stat-card animate-in animate-in-delay-4">
+        <div class="stat-icon purple" aria-hidden="true"><i class="fa-solid fa-dollar-sign"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" data-counter="3840" data-prefix="$">0</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="instructor-layout">
+
+      <!-- LEFT: Courses Table -->
+      <div>
+        <!-- Performance Chart Placeholder -->
+        <div class="card animate-in animate-in-delay-1" style="margin-bottom:24px;">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <h4><i class="fa-solid fa-chart-line" style="color:var(--primary);" aria-hidden="true"></i> Enrollment Over Time</h4>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-ghost btn-sm" style="background:rgba(30,58,95,.08);color:var(--primary);">7 Days</button>
+              <button class="btn btn-ghost btn-sm">30 Days</button>
+              <button class="btn btn-ghost btn-sm">90 Days</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding:24px;">
+            <!-- SVG Bar Chart -->
+            <div style="position:relative;" aria-hidden="true">
+              <div style="display:flex;align-items:flex-end;gap:8px;height:140px;padding-bottom:24px;border-bottom:1px solid var(--border);">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:rgba(30,58,95,.15);border-radius:4px 4px 0 0;height:60%;transition:height .5s;"></div>
+                  <span style="font-size:10px;color:var(--text-muted);">Mon</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:rgba(30,58,95,.2);border-radius:4px 4px 0 0;height:40%;"></div>
+                  <span style="font-size:10px;color:var(--text-muted);">Tue</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:rgba(30,58,95,.35);border-radius:4px 4px 0 0;height:75%;"></div>
+                  <span style="font-size:10px;color:var(--text-muted);">Wed</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:rgba(30,58,95,.25);border-radius:4px 4px 0 0;height:50%;"></div>
+                  <span style="font-size:10px;color:var(--text-muted);">Thu</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:var(--primary);border-radius:4px 4px 0 0;height:100%;"></div>
+                  <span style="font-size:10px;color:var(--text-muted);font-weight:700;">Fri</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:rgba(30,58,95,.4);border-radius:4px 4px 0 0;height:85%;"></div>
+                  <span style="font-size:10px;color:var(--text-muted);">Sat</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <div style="width:100%;background:rgba(30,58,95,.15);border-radius:4px 4px 0 0;height:30%;"></div>
+                  <span style="font-size:10px;color:var(--text-muted);">Sun</span>
+                </div>
+              </div>
+              <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:8px;">Daily new enrollments (this week)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Courses Table -->
+        <div class="data-table-wrap animate-in animate-in-delay-2">
+          <div class="data-table-header">
+            <h4><i class="fa-solid fa-table-list" style="color:var(--primary);" aria-hidden="true"></i> My Courses</h4>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div class="input-group" style="min-width:0;">
+                <i class="fa-solid fa-magnifying-glass input-icon" aria-hidden="true"></i>
+                <input class="form-control" style="width:180px;" placeholder="Search courses…" aria-label="Search courses" />
+              </div>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" aria-label="Courses management table">
+              <thead>
+                <tr>
+                  <th>Course Name</th>
+                  <th>Students</th>
+                  <th>Rating</th>
+                  <th>Revenue</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="course-name-cell">
+                      <div class="mini-thumb green" aria-hidden="true"><i class="fa-brands fa-python"></i></div>
+                      <div>
+                        <a href="course-detail.html" style="font-weight:600;color:var(--text);font-size:14px;">Intro to Python Programming</a>
+                        <div style="font-size:12px;color:var(--text-muted);">Programming · 42 lessons</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span style="font-weight:700;">8,412</span>
+                      <span class="badge badge-success" style="font-size:10px;"><i class="fa-solid fa-arrow-up"></i> 12%</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:4px;">
+                      <i class="fa-solid fa-star" style="color:var(--warning);font-size:13px;" aria-hidden="true"></i>
+                      <span style="font-weight:700;">4.8</span>
+                      <span style="font-size:12px;color:var(--text-muted);">(2,341)</span>
+                    </div>
+                  </td>
+                  <td style="font-weight:700;color:var(--text);">$2,180</td>
+                  <td><span class="status-pill status-published">Published</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <a href="course-detail.html" class="btn btn-ghost btn-sm" title="View course"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                      <button class="btn btn-ghost btn-sm" title="Edit course"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                      <button class="btn btn-ghost btn-sm" title="View analytics"><i class="fa-solid fa-chart-bar" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="course-name-cell">
+                      <div class="mini-thumb purple" aria-hidden="true"><i class="fa-solid fa-pen-ruler"></i></div>
+                      <div>
+                        <a href="course-detail.html" style="font-weight:600;color:var(--text);font-size:14px;">Web Design: UI/UX Principles</a>
+                        <div style="font-size:12px;color:var(--text-muted);">Design · 32 lessons</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span style="font-weight:700;">6,230</span>
+                      <span class="badge badge-success" style="font-size:10px;"><i class="fa-solid fa-arrow-up"></i> 8%</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:4px;">
+                      <i class="fa-solid fa-star" style="color:var(--warning);font-size:13px;" aria-hidden="true"></i>
+                      <span style="font-weight:700;">4.7</span>
+                      <span style="font-size:12px;color:var(--text-muted);">(1,890)</span>
+                    </div>
+                  </td>
+                  <td style="font-weight:700;color:var(--text);">$1,430</td>
+                  <td><span class="status-pill status-published">Published</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <a href="course-detail.html" class="btn btn-ghost btn-sm" title="View course"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                      <button class="btn btn-ghost btn-sm" title="Edit course"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                      <button class="btn btn-ghost btn-sm" title="View analytics"><i class="fa-solid fa-chart-bar" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="course-name-cell">
+                      <div class="mini-thumb orange" aria-hidden="true"><i class="fa-solid fa-database"></i></div>
+                      <div>
+                        <a href="course-detail.html" style="font-weight:600;color:var(--text);font-size:14px;">Data Structures &amp; Algorithms</a>
+                        <div style="font-size:12px;color:var(--text-muted);">Programming · In progress</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span style="font-weight:700;color:var(--text-muted);">—</span>
+                  </td>
+                  <td>
+                    <span style="font-size:13px;color:var(--text-muted);">Not yet published</span>
+                  </td>
+                  <td style="color:var(--text-muted);">$0</td>
+                  <td><span class="status-pill status-draft">Draft</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="btn btn-ghost btn-sm" title="Continue editing"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                      <button class="btn btn-primary btn-sm" title="Submit for review">Publish</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer" style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;color:var(--text-muted);">Showing 3 of 3 courses</span>
+            <button id="create-course-btn-2" class="btn btn-accent btn-sm">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> New Course
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Activity Feed + Profile -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+
+        <!-- Instructor Profile Card -->
+        <div class="card animate-in animate-in-delay-1">
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+              <div class="avatar avatar-accent avatar-lg" aria-hidden="true">M</div>
+              <div>
+                <h4 style="margin-bottom:2px;">Marcus Williams</h4>
+                <p style="font-size:13px;color:var(--primary);font-weight:600;margin:0;">Senior Software Engineer</p>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+              <div style="background:rgba(30,58,95,.06);border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:1.3rem;font-weight:800;color:var(--primary);">3</div>
+                <div style="font-size:11px;color:var(--text-muted);">Courses</div>
+              </div>
+              <div style="background:rgba(244,162,97,.08);border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:1.3rem;font-weight:800;color:var(--accent-dk);">248</div>
+                <div style="font-size:11px;color:var(--text-muted);">Students</div>
+              </div>
+              <div style="background:rgba(46,204,113,.08);border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:1.3rem;font-weight:800;color:#1a9952;">4.7</div>
+                <div style="font-size:11px;color:var(--text-muted);">Avg Rating</div>
+              </div>
+              <div style="background:rgba(155,89,182,.08);border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:1.3rem;font-weight:800;color:#7d3c98;">$3,840</div>
+                <div style="font-size:11px;color:var(--text-muted);">Revenue</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center;"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Edit Profile</button>
+              <a href="index.html" class="btn btn-ghost btn-sm" style="flex:1;justify-content:center;"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Log Out</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Completion Rate -->
+        <div class="card animate-in animate-in-delay-2">
+          <div class="card-header"><h4><i class="fa-solid fa-percent" style="color:var(--primary);" aria-hidden="true"></i> Student Completion Rates</h4></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Intro to Python</span><span>68%</span></div>
+              <div class="progress-bar" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" data-progress="68"></div>
+              </div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Web Design: UI/UX</span><span>74%</span></div>
+              <div class="progress-bar" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill success" data-progress="74"></div>
+              </div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Data Structures (Draft)</span><span>—</span></div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:0%;background:var(--border);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card animate-in animate-in-delay-3">
+          <div class="card-header">
+            <h4><i class="fa-solid fa-bell" style="color:var(--accent);" aria-hidden="true"></i> Recent Activity</h4>
+          </div>
+          <div class="card-body" style="padding:0 20px;">
+            <div class="activity-feed" role="feed" aria-label="Recent activity">
+
+              <div class="activity-item" role="article">
+                <div class="activity-icon" style="background:rgba(46,204,113,.12);color:#1a9952;" aria-hidden="true">
+                  <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <div class="activity-body">
+                  <p><strong>Sofia R.</strong> enrolled in <strong>Intro to Python</strong></p>
+                  <span>Programming · Beginner</span>
+                </div>
+                <span class="activity-time">2m ago</span>
+              </div>
+
+              <div class="activity-item" role="article">
+                <div class="activity-icon" style="background:rgba(243,156,18,.12);color:var(--warning);" aria-hidden="true">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div class="activity-body">
+                  <p><strong>Thomas K.</strong> left a <strong>4-star review</strong></p>
+                  <span>Intro to Python · "Really solid content…"</span>
+                </div>
+                <span class="activity-time">18m ago</span>
+              </div>
+
+              <div class="activity-item" role="article">
+                <div class="activity-icon" style="background:rgba(52,152,219,.12);color:var(--info);" aria-hidden="true">
+                  <i class="fa-regular fa-comment-dots"></i>
+                </div>
+                <div class="activity-body">
+                  <p><strong>Daniel W.</strong> posted a question in Lesson 1.3</p>
+                  <span>"Do we need to add Python to PATH on Windows?"</span>
+                </div>
+                <span class="activity-time">1h ago</span>
+              </div>
+
+              <div class="activity-item" role="article">
+                <div class="activity-icon" style="background:rgba(155,89,182,.12);color:#7d3c98;" aria-hidden="true">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div class="activity-body">
+                  <p><strong>Priya S.</strong> completed <strong>Intro to Python</strong></p>
+                  <span>Earned Certificate of Completion</span>
+                </div>
+                <span class="activity-time">3h ago</span>
+              </div>
+
+              <div class="activity-item" role="article">
+                <div class="activity-icon" style="background:rgba(231,76,60,.12);color:var(--danger);" aria-hidden="true">
+                  <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <div class="activity-body">
+                  <p><strong>James O.</strong> enrolled in <strong>Web Design: UI/UX</strong></p>
+                  <span>Design · Beginner</span>
+                </div>
+                <span class="activity-time">5h ago</span>
+              </div>
+
+            </div>
+          </div>
+          <div class="card-footer" style="text-align:center;">
+            <a href="#" style="font-size:13px;color:var(--primary);font-weight:600;">View all activity <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card animate-in animate-in-delay-4">
+          <div class="card-header"><h4><i class="fa-solid fa-link" style="color:var(--primary);" aria-hidden="true"></i> Quick Links</h4></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+            <a href="course-detail.html" class="btn btn-ghost" style="justify-content:flex-start;gap:10px;"><i class="fa-solid fa-eye" style="color:var(--primary);" aria-hidden="true"></i> Preview a Course Page</a>
+            <a href="lesson.html"        class="btn btn-ghost" style="justify-content:flex-start;gap:10px;"><i class="fa-solid fa-play" style="color:var(--success);" aria-hidden="true"></i> View Lesson Experience</a>
+            <a href="courses.html"       class="btn btn-ghost" style="justify-content:flex-start;gap:10px;"><i class="fa-solid fa-book" style="color:var(--info);" aria-hidden="true"></i> Browse Course Catalog</a>
+            <a href="dashboard.html"     class="btn btn-ghost" style="justify-content:flex-start;gap:10px;"><i class="fa-solid fa-user-graduate" style="color:var(--accent-dk);" aria-hidden="true"></i> Student Dashboard View</a>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /.instructor-layout -->
+  </div><!-- /.container -->
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2024 <span>LearnHub</span> · Built for learners everywhere</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

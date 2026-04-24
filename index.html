@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHub – Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="login-page">
+  <!-- Decorative background shapes -->
+  <div class="login-bg-shapes" aria-hidden="true">
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+  </div>
+
+  <div class="login-card animate-in">
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="logo-icon" aria-hidden="true">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <h1>Learn<span>Hub</span></h1>
+      <p>Your gateway to knowledge — sign in to continue</p>
+    </div>
+
+    <!-- Login Form -->
+    <form class="login-form" id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <div class="input-group">
+          <i class="fa-regular fa-envelope input-icon"></i>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="you@example.com"
+            autocomplete="email"
+            value="alex@learnhub.io"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-group">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            value="••••••••"
+          />
+        </div>
+        <a class="forgot-link" href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        Log In
+      </button>
+    </form>
+
+    <div class="login-divider" style="margin: 20px 0 16px;">or continue with</div>
+
+    <div class="login-links">
+      <a href="dashboard.html">
+        <i class="fa-solid fa-user"></i>
+        Continue as Guest (Student)
+      </a>
+      <a href="instructor.html" class="instructor-link">
+        <i class="fa-solid fa-chalkboard-teacher"></i>
+        Instructor Login
+      </a>
+    </div>
+
+    <p style="text-align:center;font-size:12px;color:#aab4c2;margin-top:24px;">
+      By signing in you agree to our
+      <a href="#" style="color:#1e3a5f;font-weight:600;">Terms of Service</a> and
+      <a href="#" style="color:#1e3a5f;font-weight:600;">Privacy Policy</a>.
+    </p>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

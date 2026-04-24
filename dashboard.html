@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – LearnHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container navbar-inner">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+      Learn<span>Hub</span>
+    </a>
+
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" role="list">
+      <li><a class="nav-link active" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+      <li><a class="nav-link" href="courses.html"><i class="fa-solid fa-book-open"></i> Courses</a></li>
+      <li><a class="nav-link" href="course-detail.html"><i class="fa-solid fa-compass"></i> My Progress</a></li>
+    </ul>
+
+    <div class="navbar-right">
+      <div class="nav-notif" role="button" aria-label="Notifications" tabindex="0">
+        <i class="fa-regular fa-bell"></i>
+        <span class="badge-dot" aria-label="3 unread notifications"></span>
+      </div>
+      <div class="user-pill" role="button" aria-label="User menu" tabindex="0">
+        <div class="avatar avatar-primary" aria-hidden="true">A</div>
+        <div class="user-info">
+          <span class="user-name">Alex Johnson</span>
+          <span class="user-role">Student</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="page-wrapper">
+  <div class="container">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner animate-in">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h2><i class="fa-solid fa-hand-wave" style="color:#f4d03f;"></i> Welcome back, Alex!</h2>
+          <p>You're making great progress. Keep it up — you have 2 lessons left this week.</p>
+          <a class="btn btn-accent" href="lesson.html">
+            <i class="fa-solid fa-play"></i> Continue Learning
+          </a>
+        </div>
+        <div style="text-align:right;color:rgba(255,255,255,.7);font-size:13px;">
+          <p style="color:rgba(255,255,255,.9);font-size:22px;font-weight:800;margin-bottom:4px;" id="week-day"></p>
+          <p id="todays-date"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card animate-in animate-in-delay-1">
+        <div class="stat-icon blue" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" data-counter="3">0</div>
+          <div class="stat-label">Enrolled Courses</div>
+        </div>
+      </div>
+      <div class="stat-card animate-in animate-in-delay-2">
+        <div class="stat-icon orange" aria-hidden="true"><i class="fa-solid fa-check-circle"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" data-counter="12">0</div>
+          <div class="stat-label">Lessons Completed</div>
+        </div>
+      </div>
+      <div class="stat-card animate-in animate-in-delay-3">
+        <div class="stat-icon green" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" data-counter="85" data-suffix="%">0</div>
+          <div class="stat-label">Avg. Progress</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;" class="dash-grid">
+
+      <!-- Left Column -->
+      <div>
+        <!-- Continue Learning -->
+        <section aria-labelledby="continue-heading" class="animate-in animate-in-delay-1">
+          <div class="section-header">
+            <h3 id="continue-heading"><i class="fa-solid fa-bolt" style="color:var(--accent);"></i> Continue Learning</h3>
+            <a href="courses.html">View all <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="courses-grid">
+
+            <!-- Course 1 -->
+            <article class="card course-card">
+              <div class="course-thumb blue">
+                <i class="fa-solid fa-square-root-variable"></i>
+                <span class="category-badge">Mathematics</span>
+              </div>
+              <div class="card-body">
+                <h4>Math 101: Calculus Fundamentals</h4>
+                <div class="course-instructor">
+                  <div class="avatar avatar-primary" style="width:22px;height:22px;font-size:10px;" aria-hidden="true">D</div>
+                  Dr. Sarah Chen
+                </div>
+                <div class="progress-wrap mt-2">
+                  <div class="progress-label">
+                    <span>Progress</span><span>70%</span>
+                  </div>
+                  <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-fill" data-progress="70"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="text-sm text-muted"><i class="fa-regular fa-clock"></i> 2h 30m left</span>
+                <a class="btn btn-primary btn-sm" href="lesson.html">Continue <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <!-- Course 2 -->
+            <article class="card course-card">
+              <div class="course-thumb green">
+                <i class="fa-brands fa-python"></i>
+                <span class="category-badge">Programming</span>
+              </div>
+              <div class="card-body">
+                <h4>Intro to Python Programming</h4>
+                <div class="course-instructor">
+                  <div class="avatar avatar-accent" style="width:22px;height:22px;font-size:10px;" aria-hidden="true">M</div>
+                  Marcus Williams
+                </div>
+                <div class="progress-wrap mt-2">
+                  <div class="progress-label">
+                    <span>Progress</span><span>45%</span>
+                  </div>
+                  <div class="progress-bar" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-fill" data-progress="45"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="text-sm text-muted"><i class="fa-regular fa-clock"></i> 5h 10m left</span>
+                <a class="btn btn-primary btn-sm" href="lesson.html">Continue <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <!-- Course 3 -->
+            <article class="card course-card">
+              <div class="course-thumb purple">
+                <i class="fa-solid fa-palette"></i>
+                <span class="category-badge">Design</span>
+              </div>
+              <div class="card-body">
+                <h4>Web Design: UI/UX Principles</h4>
+                <div class="course-instructor">
+                  <div class="avatar" style="width:22px;height:22px;font-size:10px;background:linear-gradient(135deg,#6c3483,#9b59b6);color:#fff;" aria-hidden="true">L</div>
+                  Lisa Park
+                </div>
+                <div class="progress-wrap mt-2">
+                  <div class="progress-label">
+                    <span>Progress</span><span>90%</span>
+                  </div>
+                  <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-fill success" data-progress="90"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="text-sm text-muted"><i class="fa-regular fa-clock"></i> 45m left</span>
+                <a class="btn btn-primary btn-sm" href="lesson.html">Continue <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Recommended Courses -->
+        <section aria-labelledby="recommended-heading" class="mt-4 animate-in animate-in-delay-2">
+          <div class="section-header">
+            <h3 id="recommended-heading"><i class="fa-solid fa-star" style="color:var(--warning);"></i> Recommended For You</h3>
+            <a href="courses.html">Browse all <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="courses-grid" style="grid-template-columns:repeat(2,1fr);">
+
+            <article class="card course-card">
+              <div class="course-thumb orange">
+                <i class="fa-solid fa-database"></i>
+                <span class="category-badge">Programming</span>
+              </div>
+              <div class="card-body">
+                <h4>Data Structures &amp; Algorithms</h4>
+                <div class="stars" aria-label="Rating: 4.8 out of 5">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star-half-stroke"></i>
+                  <span>4.8</span>
+                </div>
+                <div class="course-meta mt-1">
+                  <span><i class="fa-solid fa-users"></i> 3,241</span>
+                  <span class="dot"></span>
+                  <span class="level-pill level-intermediate">Intermediate</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <a class="btn btn-outline btn-sm w-full" style="justify-content:center;" href="course-detail.html">View Course</a>
+              </div>
+            </article>
+
+            <article class="card course-card">
+              <div class="course-thumb teal">
+                <i class="fa-solid fa-flask"></i>
+                <span class="category-badge">Science</span>
+              </div>
+              <div class="card-body">
+                <h4>Introduction to Machine Learning</h4>
+                <div class="stars" aria-label="Rating: 4.9 out of 5">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <span>4.9</span>
+                </div>
+                <div class="course-meta mt-1">
+                  <span><i class="fa-solid fa-users"></i> 5,812</span>
+                  <span class="dot"></span>
+                  <span class="level-pill level-advanced">Advanced</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <a class="btn btn-outline btn-sm w-full" style="justify-content:center;" href="course-detail.html">View Course</a>
+              </div>
+            </article>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+
+        <!-- Upcoming Deadlines -->
+        <section aria-labelledby="deadlines-heading" class="animate-in animate-in-delay-2">
+          <div class="section-header">
+            <h3 id="deadlines-heading"><i class="fa-solid fa-calendar-days" style="color:var(--danger);"></i> Upcoming Deadlines</h3>
+          </div>
+          <div class="deadlines-list">
+            <div class="deadline-item">
+              <div class="deadline-icon" style="background:rgba(231,76,60,.1);color:var(--danger);" aria-hidden="true">
+                <i class="fa-solid fa-file-pen"></i>
+              </div>
+              <div class="deadline-info">
+                <h5>Calculus Problem Set 4</h5>
+                <p>Math 101 · Assignment</p>
+              </div>
+              <div class="deadline-date">
+                <div class="date">Dec 18</div>
+                <div class="time-left" style="color:var(--danger);">2 days left</div>
+              </div>
+            </div>
+            <div class="deadline-item">
+              <div class="deadline-icon" style="background:rgba(243,156,18,.1);color:var(--warning);" aria-hidden="true">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div class="deadline-info">
+                <h5>Python Functions Quiz</h5>
+                <p>Intro to Python · Quiz</p>
+              </div>
+              <div class="deadline-date">
+                <div class="date">Dec 21</div>
+                <div class="time-left" style="color:var(--warning);">5 days left</div>
+              </div>
+            </div>
+            <div class="deadline-item">
+              <div class="deadline-icon" style="background:rgba(52,152,219,.1);color:var(--info);" aria-hidden="true">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <div class="deadline-info">
+                <h5>Final Portfolio Project</h5>
+                <p>Web Design · Project</p>
+              </div>
+              <div class="deadline-date">
+                <div class="date">Dec 28</div>
+                <div class="time-left">12 days left</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weekly Goal -->
+        <div class="card animate-in animate-in-delay-3">
+          <div class="card-header">
+            <h4 style="display:flex;align-items:center;gap:8px;">
+              <i class="fa-solid fa-bullseye" style="color:var(--accent);"></i> Weekly Goal
+            </h4>
+          </div>
+          <div class="card-body">
+            <p style="font-size:14px;margin-bottom:16px;">Complete <strong style="color:var(--text);">5 lessons</strong> this week. You've done 3 so far.</p>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>3 of 5 lessons</span><span>60%</span></div>
+              <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill accent" data-progress="60"></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:14px;">
+              <div style="flex:1;text-align:center;padding:10px;border-radius:8px;background:rgba(46,204,113,.08);">
+                <div style="font-size:18px;font-weight:800;color:#1a9952;">3</div>
+                <div style="font-size:11px;color:var(--text-muted);">Done</div>
+              </div>
+              <div style="flex:1;text-align:center;padding:10px;border-radius:8px;background:rgba(30,58,95,.06);">
+                <div style="font-size:18px;font-weight:800;color:var(--primary);">2</div>
+                <div style="font-size:11px;color:var(--text-muted);">Remaining</div>
+              </div>
+              <div style="flex:1;text-align:center;padding:10px;border-radius:8px;background:rgba(244,162,97,.1);">
+                <div style="font-size:18px;font-weight:800;color:var(--accent-dk);">5</div>
+                <div style="font-size:11px;color:var(--text-muted);">Goal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievement -->
+        <div class="card animate-in animate-in-delay-4" style="border-left:3px solid var(--accent);">
+          <div class="card-body" style="display:flex;align-items:center;gap:14px;">
+            <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f4a261,#ff6b6b);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;" aria-hidden="true">🏆</div>
+            <div>
+              <div style="font-size:13px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;">Latest Achievement</div>
+              <div style="font-size:15px;font-weight:700;color:var(--text);margin:2px 0;">Fast Learner</div>
+              <div style="font-size:13px;color:var(--text-muted);">Completed 3 lessons in a single day</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /.dash-grid -->
+  </div><!-- /.container -->
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2024 <span>LearnHub</span> · Built for learners everywhere</p>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Set today's date in the banner
+  const d = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const wd = document.getElementById('week-day');
+  const td = document.getElementById('todays-date');
+  if (wd) wd.textContent = days[d.getDay()];
+  if (td) td.textContent = `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+
+  // Responsive dash grid
+  const grid = document.querySelector('.dash-grid');
+  function checkGrid() {
+    if (grid) grid.style.gridTemplateColumns = window.innerWidth < 900 ? '1fr' : '1fr 340px';
+  }
+  checkGrid();
+  window.addEventListener('resize', checkGrid);
+</script>
+</body>
+</html>
